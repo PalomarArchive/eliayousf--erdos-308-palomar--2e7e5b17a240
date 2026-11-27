@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The initial-segment property for Egyptian fractions at every height},
+  pdfauthor={Elia Yousf (submitter)}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\lcm}{\operatorname{lcm}}
+
+\title{The initial-segment property for Egyptian fractions at every height\\[4pt]
+  \large The all-\(N\) form of Erd\H{o}s Problem 308}
+\author{Submitted by Elia Yousf (\texttt{eliayousf})}
+\date{27 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For each \(N\ge 1\), the positive integers representable as sums of distinct reciprocals with denominators at most \(N\) form an initial segment. We bound the one-step growth of a relaxed maximum and compare it to the largest attainable integer by prime-power cancellation. The resulting bound closes an induction from \(N=64\). The exact all-height statement has been verified in Lean.
+\end{abstract}
+
+\section{Statement}
+For integers \(N\ge 1\), write \([1,N]=\{1,\ldots,N\}\), and set
+\[
+  H(S)=\sum_{d\in S}\frac{1}{d},
+  \qquad H_N=H([1,N]).
+\]
+
+\begin{theorem}
+For every \(N\ge 1\) there exists \(m\ge 1\) such that the positive integers among the values \(H(S)\), for \(S\subseteq[1,N]\), are exactly \(1,\ldots,m\).
+\end{theorem}
+
+Erd\H{o}s and Graham asked on printed p.~39 whether a missing integer forces its successor to be missing \cite{erdos-graham}. Croot proved the initial-segment property for all sufficiently large heights \cite{croot}. We use Croot's descending prime-power cancellation and a relaxation that extends the large-prime capacity considered by Chen \cite[Sec.~10]{chen}.
+
+Let \(M_N\) be the largest integer attained at height \(N\). It exists by finiteness and is at least \(1\). Every representation of \(M_N\) contains \(1\), since otherwise adjoining \(1\) represents \(M_N+1\). Therefore \(M_N-1\) is also attained. Since every representation at height \(N\) remains available at height \(N+1\), it suffices to verify a finite base and prove \(M_{N+1}-M_N\le 2\) thereafter.
+
+\section{A maximum with bounded increments}
+For \(b\ge 1\), let \(L_b=\lcm(1,\ldots,b)\). Write \(\den(x)\) for the positive reduced denominator of a rational \(x\). Define
+\[
+  D_N=\max\{H(S): S\subseteq[1,N],\ \den(H(S))\mid L_{\lfloor\sqrt N\rfloor}\}.
+\]
+The constraint is equivalent to requiring that every prime-power divisor of the reduced denominator be at most \(\sqrt N\). In particular, \(M_N\le D_N\). Every maximizing set contains each \(d\in[1,N]\) dividing \(L_{\lfloor\sqrt N\rfloor}\), since adjoining such a \(d\) preserves the denominator constraint and increases the sum.
+
+\begin{lemma}
+For every \(N\ge64\), one has \(D_{N+1}-D_N\le 23/54\).
+\end{lemma}
+
+\begin{proof}
+Put \(n=N+1\) and choose a set attaining \(D_n\). First suppose \(n\) has a prime-power divisor whose square exceeds \(N\). Choose its prime \(p\), let \(q\) be the least power of \(p\) with \(q^2>N\), and delete all selected multiples of \(q\). Then \(q\mid n\), \(q^2\ge n\), and \(q\ge9\). The remaining sum has no factor \(q\) in its reduced denominator because none of its individual denominators is a multiple of \(q\). This handles every power of \(p\) whose square exceeds \(N\).
+
+For any power \(r\) of another prime with \(r^2>N\), the distinct integers \(q,r\) are each at least \(\sqrt n\), so \(qr>n\). If \(r^2=n\), then \(r\mid n\), and coprimality together with \(q\mid n\) would give \(qr\mid n\), a contradiction. Hence \(r^2>n\) and \(r\) was already excluded from the reduced denominator of the original sum. It is also excluded from the reduced denominator of the deleted sum, since no deleted multiple of \(q\) can be divisible by \(r\). The denominator of a difference divides the least common multiple of the two reduced denominators. For a prime power \(r\), that least common multiple is divisible by \(r\) only if one of the two denominators is. It follows that the remaining sum is admissible at height \(N\).
+
+The deleted mass is at most \(H_q/q\), as there are at most \(q\) multiples of \(q\) up to \(n\). Bounding the first two terms separately gives
+\[
+  \frac{H_q}{q}\le
+  \frac{1+1/2+(q-2)/3}{q}
+  =\frac13+\frac{5}{6q}\le\frac{23}{54}.
+\]
+
+If \(n\) has no prime-power divisor whose square exceeds \(N\), delete just \(n\) if present. For any prime power \(r\) with \(r^2>N\), one has \(r^2>n\), since \(r^2=n\) would force \(r\mid n\). The same denominator-of-a-difference argument now shows that the remaining sum is admissible at height \(N\). The loss is at most \(1/n\le23/54\). In both cases an admissible sum at height \(N\) lies within \(23/54\) of \(D_n\).
+\end{proof}
+
+\section{Rounding to an attainable integer}
+\begin{lemma}
+For every \(N\ge 1\), one has
+\[
+  D_N-M_N\le \frac{4861}{2520}+\frac35.
+\]
+\end{lemma}
+
+\begin{proof}
+Start with a set attaining \(D_N\) and process \(q=\lfloor\sqrt N\rfloor,\ldots,2\) in decreasing order. At the beginning of step \(q\), the current set \(S\) contains every \(d\in[1,N]\) dividing \(L_q\), and \(L_q H(S)\) is an integer. If \(q\) is not a prime power, then \(L_q=L_{q-1}\) and no change is needed.
+
+Suppose \(q=p^a\) is a prime power, so \(L_q=pL_{q-1}\) and \(\ell=L_q/q\) is coprime to \(p\). If \(1\le c<q\) and \(p\nmid c\), then \(c,q\) both divide \(L_q\) and are coprime. Thus \(qc\mid L_q\) and \(qc\le q^2\le N\), so \(qc\) is in \(S\). It does not divide \(L_{q-1}\), since \(q\nmid L_{q-1}\). Its contribution to the numerator with denominator \(L_q\) is \(L_q/(qc)\equiv\ell c^{-1}\pmod p\). Put \(u=L_q H(S)\) and \(r=u\ell^{-1}\) in \(\mathbb F_p\). We choose distinct cofactors whose inverses sum to \(r\) and delete the corresponding \(qc\). The new numerator is divisible by \(p\), and all the reserved divisors of \(L_{q-1}\) remain. This maintains the two assertions at the next step.
+
+If \(r=0\), no deletion is needed. For \(r\ne0\), the following choices suffice.
+\begin{itemize}
+  \item If \(q\le 10\), take the representative of \(r^{-1}\) in \([1,p-1]\). The cost is at most \(1/q\).
+  \item If \(q\ge11\) and \(a\ge2\), take the representative of \(r^{-1}\) in \([q-p,q-1]\). Since \(q\ge p^2\), this cofactor is at least \(q/2\), so the cost is at most \(2/q^2\).
+  \item \begin{samepage}
+  If \(q=p\ge11\), let \(A\) be the set of inverses of \(\lceil p/3\rceil,\ldots,p-1\) in \(\mathbb F_p\). The intersection \(A\cap(r-A)\) has cardinality at least \(p-2\lceil p/3\rceil\ge 3\). At most one element equals its partner \(r-x\). Two distinct cofactors from this interval therefore suffice, at total cost at most \(6/p^2\).\par
+  \end{samepage}
+\end{itemize}
+
+After the last step the remaining sum is an integer because \(L_1=1\). The total deleted mass is at most
+\[
+  \sum_{q=2}^{10}\frac1q +6\sum_{q=11}^{\infty}\frac{1}{q^2}
+  \le \frac{4861}{2520}+\frac35.
+\]
+Here the second sum is bounded by telescoping \(1/q^2\le1/(q-1)-1/q\). The remaining integer is attained at height \(N\), which proves the bound.
+\end{proof}
+
+\section{The finite base and induction}
+\begin{proof}[Proof of the theorem]
+For \(1\le N\le5\) one has \(H_N\le H_5=137/60<3\), and \(1\) is attainable. For \(6\le N\le64\), both \(1\) and \(2=1+1/2+1/3+1/6\) are attainable. Also \(H_{64}\le H_4+4\log 2<25/12+14/5<5\) by the integral comparison and \(\log 2<7/10\). The latter inequality follows by retaining the first four terms of the exponential series at \(7/10\). If \(M_N=4\), its predecessor \(3\) is attained by deleting \(1\) from a representation of the maximum. This proves the assertion through height \(64\).
+
+For \(N\ge64\), the two lemmas and \(M_{N+1}\le D_{N+1}\) give
+\[
+  0\le M_{N+1}-M_N
+  \le D_{N+1}-M_N
+  \le\frac{23}{54}+\frac{4861}{2520}+\frac35
+  =\frac{22339}{7560}<3.
+\]
+Thus the integer maximum increases by at most two. There can be at most one new integer below a new maximum and above the previous maximum. When that case occurs, the predecessor property supplies it. Induction completes the proof.
+\end{proof}
+
+\paragraph{Formal verification.}
+The theorem matches \texttt{Erdos308.erdos\_308.variants.all\_N} in Formal Conjectures. The submission was checked with Lean 4.33.1 against Formal Conjectures commit \texttt{9097e2f90e66}. Its only axioms are \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The source is available in \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/2208/files}{Left to Solve PR \#2208}.
+
+\paragraph{Contributions.}
+Elia Yousf directed the project and submitted the result. OpenAI Codex and \mbox{GPT-6.2 Astra} agents developed the proof and formalized it in Lean. A separate \mbox{GPT-6.2 Astra} agent reviewed the mathematical argument.
+
+\begin{thebibliography}{9}
+\bibitem{erdos-graham} P. Erd\H{o}s and R. L. Graham,
+  \emph{Old and New Problems and Results in Combinatorial Number Theory},
+  Monographies de L'Enseignement Math\'ematique 28, Geneva, 1980, p.~39.
+  \href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=35}{Scan}.
+\bibitem{croot} E. S. Croot III,
+  On some questions of Erd\H{o}s and Graham about Egyptian fractions,
+  \emph{Mathematika} 46 (1999), 359--372.
+  \href{https://doi.org/10.1112/S0025579300007828}{DOI}.
+\bibitem{chen} P. Chen,
+  \emph{Local Capacity and Thresholds for Simultaneous Egyptian Fraction Packings},
+  preprint, 26 November 2026, Sec.~10 and Corollary 10.
+  \href{https://hexagonmath.org/pdf/2611.01130v1}{Preprint}.
+\end{thebibliography}
+
+\end{document}

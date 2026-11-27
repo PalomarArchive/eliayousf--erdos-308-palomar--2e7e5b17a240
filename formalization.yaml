@@ -1,0 +1,79 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem #308 at every height"
+  description: >-
+    For every positive integer N, the positive integers representable as a sum
+    of distinct reciprocals of denominators at most N form an initial segment.
+  authors:
+    - "Elia Yousf (research direction and submission)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Elia Yousf"
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11D68", "11B83"]
+sources:
+  - title: "The initial-segment property for Egyptian fractions at every height"
+    type: "original-proof"
+    relationship: "other"
+    contributors:
+      - name: "Elia Yousf"
+        role: "Directed the project and submitted the result"
+    id: "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/2208"
+    location: "proof.pdf"
+  - title: "Old and New Problems and Results in Combinatorial Number Theory"
+    authors: ["Paul Erdős", "Ronald L. Graham"]
+    type: "book"
+    location: "Monographies de L'Enseignement Mathématique 28, 1980, p. 39"
+    id: "https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=35"
+    relationship: "background"
+  - title: "On some questions of Erdős and Graham about Egyptian fractions"
+    authors: ["Ernest S. Croot III"]
+    type: "article"
+    id: "https://doi.org/10.1112/S0025579300007828"
+    location: "Mathematika 46 (1999), 359–372"
+    relationship: "background"
+  - title: "Local Capacity and Thresholds for Simultaneous Egyptian Fraction Packings"
+    authors: ["P. Chen"]
+    type: "preprint"
+    id: "https://hexagonmath.org/pdf/2611.01130v1"
+    location: "26 November 2026, §10 and Corollary 10"
+    relationship: "background"
+  - title: "Formal Conjectures, Erdős Problem 308"
+    type: "formalization"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/308.lean"
+    relationship: "background"
+    license: "Apache-2.0"
+    note: "Source of the exact all-height theorem statement."
+related_formalizations:
+  - id: "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/2208"
+    relationship: "adapts"
+    note: "The same proof in the original Left to Solve submission."
+status:
+  scope: >-
+    Proves exactly the all-height variant at every positive N.
+    The other formulations of Problem 308 are outside the scope of the submission.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI GPT-6.2 Sol", "OpenAI GPT-6.2 Astra"]
+      framework: "OpenAI Codex"
+      tool_setup: "Agent-assisted proof development, Lean formalization, and mathematical review"
+  notes: >-
+    Elia Yousf directed the project and submitted the result. GPT-6.2 Sol led
+    proof discovery and integration. GPT-6.2 Astra agents developed and
+    formalized auxiliary arguments and independently reviewed the mathematics.
+fidelity:
+  divergences: >-
+    The statement restates the two definitions and the all-height theorem of
+    Formal Conjectures under a local Lean namespace.
+review:
+  status: "Reviewed by independent AI agents and checked by Lean"
+  reviewers: ["OpenAI GPT-6.2 Astra (independent agent review)"]
+  notes: >-
+    Separate agent review covered the mathematical argument. Lean and
+    Left to Solve CI checked the original exact theorem. Human editorial
+    review is pending.
